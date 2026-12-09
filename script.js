@@ -1,19 +1,1928 @@
-// ===== PRODUCTS: edit names, prices, colours here =====
-// [id, name, category, original price, % off, colours, bestSeller, newArrival, rating, review count, "W x H x D inches", strap]
+// ===== PRODUCTS: 90 AI-generated demo products (15 per category) =====
+// [id, name, category, original price, % off, colours, bestSeller, newArrival, rating, review count, dimensions, strap, photo]
 const P = [
- ["ariana","Ariana Hobo Bag","Hobo",3990,50,[["Black","#161616"],["Maroon","#6b1020"],["Tan","#b5733a"]],1,1,4.8,231,"10 x 5 x 3",24],
- ["zoya","Zoya Shoulder Bag","Shoulder",4500,50,[["Black","#161616"],["Cream","#e9dcc3"]],1,0,4.7,184,"11 x 6 x 3",22],
- ["noor","Noor Tote Bag","Tote",5200,56,[["Brown","#7a4a2a"],["Black","#161616"],["Beige","#cdb48f"]],1,0,4.9,312,"14 x 11 x 5",20],
- ["mehr","Mehr Crossbody Bag","Crossbody",3200,50,[["Maroon","#6b1020"],["Black","#161616"]],1,0,4.6,97,"9 x 6 x 3",48],
- ["sana","Sana Mini Hobo","Hobo",2800,40,[["Tan","#b5733a"],["Olive","#5b6140"],["Black","#161616"]],0,1,4.5,41,"9 x 5 x 2",22],
- ["hira","Hira Chain Bag","Shoulder",4100,60,[["Black","#161616"],["Pink","#d98ca3"]],0,1,4.7,58,"10 x 6 x 3",26],
- ["alina","Alina Hand Bag","Hand Bag",3600,50,[["Cream","#e9dcc3"],["Maroon","#6b1020"]],0,1,4.4,29,"12 x 8 x 4",10],
- ["dua","Dua Sling Bag","Crossbody",2990,70,[["Black","#161616"],["Brown","#7a4a2a"],["Pink","#d98ca3"]],0,1,4.6,73,"8 x 5 x 2",40],
- ["daisy","Daisy Granny Square Tote","Crochet",3200,15,[["Cream","#e9dcc3"],["Brown","#7a4a2a"]],1,1,4.9,36,"12 x 11 x 4",18],
- ["sage","Sage Floral Crochet Bag","Crochet",2850,10,[["Sage","#78836b"],["Cream","#e9dcc3"]],0,1,4.8,24,"10 x 8 x 3",20]
-].map(a => ({id:a[0],name:a[1],cat:a[2],was:a[3],off:a[4],cols:a[5],best:a[6],nw:a[7],rate:a[8],n:a[9],dim:a[10].split(" x "),strap:a[11]}));
+ [
+  "noor",
+  "Noor Everyday Tote",
+  "Tote",
+  2990,
+  15,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ],
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  1,
+  0,
+  4.4,
+  23,
+  "14 x 11 x 5",
+  20,
+  "product-001"
+ ],
+ [
+  "ayla-bow-tote",
+  "Ayla Bow Tote",
+  "Tote",
+  3290,
+  20,
+  [
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  52,
+  "14 x 11 x 5",
+  20,
+  "product-002"
+ ],
+ [
+  "flora-garden-tote",
+  "Flora Garden Tote",
+  "Tote",
+  3590,
+  25,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  1,
+  0,
+  4.4,
+  81,
+  "14 x 11 x 5",
+  20,
+  "product-003"
+ ],
+ [
+  "mira-classic-shopper",
+  "Mira Classic Shopper",
+  "Tote",
+  3890,
+  30,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ],
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  110,
+  "14 x 11 x 5",
+  20,
+  "product-004"
+ ],
+ [
+  "sage-canvas-tote",
+  "Sage Canvas Tote",
+  "Tote",
+  4190,
+  10,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  139,
+  "14 x 11 x 5",
+  20,
+  "product-005"
+ ],
+ [
+  "amara-quilted-tote",
+  "Amara Quilted Tote",
+  "Tote",
+  4490,
+  35,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  1,
+  0,
+  4.7,
+  168,
+  "14 x 11 x 5",
+  20,
+  "product-006"
+ ],
+ [
+  "luna-minimal-tote",
+  "Luna Minimal Tote",
+  "Tote",
+  4790,
+  20,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ],
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  197,
+  "14 x 11 x 5",
+  20,
+  "product-007"
+ ],
+ [
+  "daisy-print-tote",
+  "Daisy Print Tote",
+  "Tote",
+  4990,
+  15,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  226,
+  "14 x 11 x 5",
+  20,
+  "product-008"
+ ],
+ [
+  "milan-structured-tote",
+  "Milan Structured Tote",
+  "Tote",
+  5290,
+  25,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  255,
+  "14 x 11 x 5",
+  20,
+  "product-009"
+ ],
+ [
+  "ros-ribbon-tote",
+  "Rosé Ribbon Tote",
+  "Tote",
+  5590,
+  30,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ],
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  44,
+  "14 x 11 x 5",
+  20,
+  "product-010"
+ ],
+ [
+  "olive-daily-tote",
+  "Olive Daily Tote",
+  "Tote",
+  5890,
+  10,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  73,
+  "14 x 11 x 5",
+  20,
+  "product-011"
+ ],
+ [
+  "celine-soft-tote",
+  "Celine Soft Tote",
+  "Tote",
+  6190,
+  20,
+  [
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  102,
+  "14 x 11 x 5",
+  20,
+  "product-012"
+ ],
+ [
+  "ivory-work-tote",
+  "Ivory Work Tote",
+  "Tote",
+  6490,
+  15,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ],
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  131,
+  "14 x 11 x 5",
+  20,
+  "product-013"
+ ],
+ [
+  "mocha-shopper",
+  "Mocha Shopper",
+  "Tote",
+  3690,
+  25,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  160,
+  "14 x 11 x 5",
+  20,
+  "product-014"
+ ],
+ [
+  "bluebell-tote",
+  "Bluebell Tote",
+  "Tote",
+  4390,
+  30,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  189,
+  "14 x 11 x 5",
+  20,
+  "product-015"
+ ],
+ [
+  "zoya",
+  "Zoya Shoulder Bag",
+  "Shoulder",
+  2990,
+  15,
+  [
+   [
+    "Black",
+    "#161616"
+   ],
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  1,
+  0,
+  4.5,
+  40,
+  "11 x 7 x 3",
+  24,
+  "product-016"
+ ],
+ [
+  "hira",
+  "Hira Chain Shoulder",
+  "Shoulder",
+  3290,
+  20,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  69,
+  "11 x 7 x 3",
+  24,
+  "product-017"
+ ],
+ [
+  "maya-crescent-shoulder",
+  "Maya Crescent Shoulder",
+  "Shoulder",
+  3590,
+  25,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  1,
+  0,
+  4.5,
+  98,
+  "11 x 7 x 3",
+  24,
+  "product-018"
+ ],
+ [
+  "elara-mini-shoulder",
+  "Elara Mini Shoulder",
+  "Shoulder",
+  3890,
+  30,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ],
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  127,
+  "11 x 7 x 3",
+  24,
+  "product-019"
+ ],
+ [
+  "sienna-buckle-bag",
+  "Sienna Buckle Bag",
+  "Shoulder",
+  4190,
+  10,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  156,
+  "11 x 7 x 3",
+  24,
+  "product-020"
+ ],
+ [
+  "pearl-chain-bag",
+  "Pearl Chain Bag",
+  "Shoulder",
+  4490,
+  35,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  1,
+  0,
+  4.8,
+  185,
+  "11 x 7 x 3",
+  24,
+  "product-021"
+ ],
+ [
+  "blush-everyday-shoulder",
+  "Blush Everyday Shoulder",
+  "Shoulder",
+  4790,
+  20,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ],
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  214,
+  "11 x 7 x 3",
+  24,
+  "product-022"
+ ],
+ [
+  "olive-curve-bag",
+  "Olive Curve Bag",
+  "Shoulder",
+  4990,
+  15,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  243,
+  "11 x 7 x 3",
+  24,
+  "product-023"
+ ],
+ [
+  "maroon-chic-shoulder",
+  "Maroon Chic Shoulder",
+  "Shoulder",
+  5290,
+  25,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  32,
+  "11 x 7 x 3",
+  24,
+  "product-024"
+ ],
+ [
+  "tassel-suede-shoulder",
+  "Tassel Suede Shoulder",
+  "Shoulder",
+  5590,
+  30,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ],
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  61,
+  "11 x 7 x 3",
+  24,
+  "product-025"
+ ],
+ [
+  "quilted-evening-shoulder",
+  "Quilted Evening Shoulder",
+  "Shoulder",
+  5890,
+  10,
+  [
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  90,
+  "11 x 7 x 3",
+  24,
+  "product-026"
+ ],
+ [
+  "bow-detail-shoulder",
+  "Bow Detail Shoulder",
+  "Shoulder",
+  6190,
+  20,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  119,
+  "11 x 7 x 3",
+  24,
+  "product-027"
+ ],
+ [
+  "classic-flap-shoulder",
+  "Classic Flap Shoulder",
+  "Shoulder",
+  6490,
+  15,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ],
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  148,
+  "11 x 7 x 3",
+  24,
+  "product-028"
+ ],
+ [
+  "soft-ruched-shoulder",
+  "Soft Ruched Shoulder",
+  "Shoulder",
+  3690,
+  25,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  177,
+  "11 x 7 x 3",
+  24,
+  "product-029"
+ ],
+ [
+  "dune-shoulder-bag",
+  "Dune Shoulder Bag",
+  "Shoulder",
+  4390,
+  30,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  206,
+  "11 x 7 x 3",
+  24,
+  "product-030"
+ ],
+ [
+  "mehr",
+  "Mehr Crossbody Bag",
+  "Crossbody",
+  2990,
+  15,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ],
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  1,
+  0,
+  4.6,
+  57,
+  "9 x 6 x 3",
+  46,
+  "product-031"
+ ],
+ [
+  "dua",
+  "Dua Sling Bag",
+  "Crossbody",
+  3290,
+  20,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  86,
+  "9 x 6 x 3",
+  46,
+  "product-032"
+ ],
+ [
+  "nora-quilted-crossbody",
+  "Nora Quilted Crossbody",
+  "Crossbody",
+  3590,
+  25,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  1,
+  0,
+  4.6,
+  115,
+  "9 x 6 x 3",
+  46,
+  "product-033"
+ ],
+ [
+  "mila-mini-messenger",
+  "Mila Mini Messenger",
+  "Crossbody",
+  3890,
+  30,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ],
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  144,
+  "9 x 6 x 3",
+  46,
+  "product-034"
+ ],
+ [
+  "talia-floral-crossbody",
+  "Talia Floral Crossbody",
+  "Crossbody",
+  4190,
+  10,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  173,
+  "9 x 6 x 3",
+  46,
+  "product-035"
+ ],
+ [
+  "iris-chain-crossbody",
+  "Iris Chain Crossbody",
+  "Crossbody",
+  4490,
+  35,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  1,
+  0,
+  4.9,
+  202,
+  "9 x 6 x 3",
+  46,
+  "product-036"
+ ],
+ [
+  "avery-everyday-crossbody",
+  "Avery Everyday Crossbody",
+  "Crossbody",
+  4790,
+  20,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ],
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  231,
+  "9 x 6 x 3",
+  46,
+  "product-037"
+ ],
+ [
+  "olive-flap-crossbody",
+  "Olive Flap Crossbody",
+  "Crossbody",
+  4990,
+  15,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  260,
+  "9 x 6 x 3",
+  46,
+  "product-038"
+ ],
+ [
+  "blush-mini-sling",
+  "Blush Mini Sling",
+  "Crossbody",
+  5290,
+  25,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  49,
+  "9 x 6 x 3",
+  46,
+  "product-039"
+ ],
+ [
+  "coco-camera-bag",
+  "Coco Camera Bag",
+  "Crossbody",
+  5590,
+  30,
+  [
+   [
+    "Black",
+    "#161616"
+   ],
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  78,
+  "9 x 6 x 3",
+  46,
+  "product-040"
+ ],
+ [
+  "lyla-bow-crossbody",
+  "Lyla Bow Crossbody",
+  "Crossbody",
+  5890,
+  10,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  107,
+  "9 x 6 x 3",
+  46,
+  "product-041"
+ ],
+ [
+  "sasha-zip-crossbody",
+  "Sasha Zip Crossbody",
+  "Crossbody",
+  6190,
+  20,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  136,
+  "9 x 6 x 3",
+  46,
+  "product-042"
+ ],
+ [
+  "mauve-day-crossbody",
+  "Mauve Day Crossbody",
+  "Crossbody",
+  6490,
+  15,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ],
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  165,
+  "9 x 6 x 3",
+  46,
+  "product-043"
+ ],
+ [
+  "classic-buckle-sling",
+  "Classic Buckle Sling",
+  "Crossbody",
+  3690,
+  25,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  194,
+  "9 x 6 x 3",
+  46,
+  "product-044"
+ ],
+ [
+  "petite-pearl-crossbody",
+  "Petite Pearl Crossbody",
+  "Crossbody",
+  4390,
+  30,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  223,
+  "9 x 6 x 3",
+  46,
+  "product-045"
+ ],
+ [
+  "ariana",
+  "Ariana Hobo Bag",
+  "Hobo",
+  2990,
+  15,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ],
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  1,
+  0,
+  4.7,
+  74,
+  "12 x 8 x 4",
+  22,
+  "product-046"
+ ],
+ [
+  "sana",
+  "Sana Mini Hobo",
+  "Hobo",
+  3290,
+  20,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  103,
+  "12 x 8 x 4",
+  22,
+  "product-047"
+ ],
+ [
+  "mila-slouch-hobo",
+  "Mila Slouch Hobo",
+  "Hobo",
+  3590,
+  25,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  1,
+  0,
+  4.7,
+  132,
+  "12 x 8 x 4",
+  22,
+  "product-048"
+ ],
+ [
+  "cocoa-soft-hobo",
+  "Cocoa Soft Hobo",
+  "Hobo",
+  3890,
+  30,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ],
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  161,
+  "12 x 8 x 4",
+  22,
+  "product-049"
+ ],
+ [
+  "luna-crescent-hobo",
+  "Luna Crescent Hobo",
+  "Hobo",
+  4190,
+  10,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  190,
+  "12 x 8 x 4",
+  22,
+  "product-050"
+ ],
+ [
+  "sage-relaxed-hobo",
+  "Sage Relaxed Hobo",
+  "Hobo",
+  4490,
+  35,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  1,
+  0,
+  4.4,
+  219,
+  "12 x 8 x 4",
+  22,
+  "product-051"
+ ],
+ [
+  "maroon-ruched-hobo",
+  "Maroon Ruched Hobo",
+  "Hobo",
+  4790,
+  20,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ],
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  248,
+  "12 x 8 x 4",
+  22,
+  "product-052"
+ ],
+ [
+  "mauve-everyday-hobo",
+  "Mauve Everyday Hobo",
+  "Hobo",
+  4990,
+  15,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  37,
+  "12 x 8 x 4",
+  22,
+  "product-053"
+ ],
+ [
+  "tassel-suede-hobo",
+  "Tassel Suede Hobo",
+  "Hobo",
+  5290,
+  25,
+  [
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  66,
+  "12 x 8 x 4",
+  22,
+  "product-054"
+ ],
+ [
+  "classic-curve-hobo",
+  "Classic Curve Hobo",
+  "Hobo",
+  5590,
+  30,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ],
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  95,
+  "12 x 8 x 4",
+  22,
+  "product-055"
+ ],
+ [
+  "noir-soft-hobo",
+  "Noir Soft Hobo",
+  "Hobo",
+  5890,
+  10,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  124,
+  "12 x 8 x 4",
+  22,
+  "product-056"
+ ],
+ [
+  "daisy-charm-hobo",
+  "Daisy Charm Hobo",
+  "Hobo",
+  6190,
+  20,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  1,
+  4.4,
+  153,
+  "12 x 8 x 4",
+  22,
+  "product-057"
+ ],
+ [
+  "caramel-moon-hobo",
+  "Caramel Moon Hobo",
+  "Hobo",
+  6490,
+  15,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ],
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  0,
+  4.7,
+  182,
+  "12 x 8 x 4",
+  22,
+  "product-058"
+ ],
+ [
+  "olive-slouch-hobo",
+  "Olive Slouch Hobo",
+  "Hobo",
+  3690,
+  25,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  0,
+  4.4,
+  211,
+  "12 x 8 x 4",
+  22,
+  "product-059"
+ ],
+ [
+  "blush-crescent-hobo",
+  "Blush Crescent Hobo",
+  "Hobo",
+  4390,
+  30,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  1,
+  4.7,
+  240,
+  "12 x 8 x 4",
+  22,
+  "product-060"
+ ],
+ [
+  "alina",
+  "Alina Hand Bag",
+  "Hand Bag",
+  2990,
+  15,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ],
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  1,
+  0,
+  4.8,
+  91,
+  "10 x 8 x 4",
+  12,
+  "product-061"
+ ],
+ [
+  "mira-top-handle-bag",
+  "Mira Top Handle Bag",
+  "Hand Bag",
+  3290,
+  20,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  120,
+  "10 x 8 x 4",
+  12,
+  "product-062"
+ ],
+ [
+  "dahlia-structured-bag",
+  "Dahlia Structured Bag",
+  "Hand Bag",
+  3590,
+  25,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  1,
+  0,
+  4.8,
+  149,
+  "10 x 8 x 4",
+  12,
+  "product-063"
+ ],
+ [
+  "ivory-classic-satchel",
+  "Ivory Classic Satchel",
+  "Hand Bag",
+  3890,
+  30,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ],
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  178,
+  "10 x 8 x 4",
+  12,
+  "product-064"
+ ],
+ [
+  "maroon-grace-handbag",
+  "Maroon Grace Handbag",
+  "Hand Bag",
+  4190,
+  10,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  207,
+  "10 x 8 x 4",
+  12,
+  "product-065"
+ ],
+ [
+  "noir-mini-top-handle",
+  "Noir Mini Top Handle",
+  "Hand Bag",
+  4490,
+  35,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  1,
+  0,
+  4.5,
+  236,
+  "10 x 8 x 4",
+  12,
+  "product-066"
+ ],
+ [
+  "pearl-bow-handbag",
+  "Pearl Bow Handbag",
+  "Hand Bag",
+  4790,
+  20,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ],
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  25,
+  "10 x 8 x 4",
+  12,
+  "product-067"
+ ],
+ [
+  "taupe-office-handbag",
+  "Taupe Office Handbag",
+  "Hand Bag",
+  4990,
+  15,
+  [
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  54,
+  "10 x 8 x 4",
+  12,
+  "product-068"
+ ],
+ [
+  "ros-evening-handbag",
+  "Rosé Evening Handbag",
+  "Hand Bag",
+  5290,
+  25,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  83,
+  "10 x 8 x 4",
+  12,
+  "product-069"
+ ],
+ [
+  "quilted-mini-handbag",
+  "Quilted Mini Handbag",
+  "Hand Bag",
+  5590,
+  30,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ],
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  112,
+  "10 x 8 x 4",
+  12,
+  "product-070"
+ ],
+ [
+  "sienna-croc-handbag",
+  "Sienna Croc Handbag",
+  "Hand Bag",
+  5890,
+  10,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  141,
+  "10 x 8 x 4",
+  12,
+  "product-071"
+ ],
+ [
+  "luna-box-handbag",
+  "Luna Box Handbag",
+  "Hand Bag",
+  6190,
+  20,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  1,
+  4.5,
+  170,
+  "10 x 8 x 4",
+  12,
+  "product-072"
+ ],
+ [
+  "gold-clasp-satchel",
+  "Gold Clasp Satchel",
+  "Hand Bag",
+  6490,
+  15,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ],
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  0,
+  4.8,
+  199,
+  "10 x 8 x 4",
+  12,
+  "product-073"
+ ],
+ [
+  "mauve-top-handle",
+  "Mauve Top Handle",
+  "Hand Bag",
+  3690,
+  25,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  0,
+  4.5,
+  228,
+  "10 x 8 x 4",
+  12,
+  "product-074"
+ ],
+ [
+  "classic-day-handbag",
+  "Classic Day Handbag",
+  "Hand Bag",
+  4390,
+  30,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  1,
+  4.8,
+  257,
+  "10 x 8 x 4",
+  12,
+  "product-075"
+ ],
+ [
+  "daisy",
+  "Daisy Granny Square Tote",
+  "Crochet",
+  2990,
+  15,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ],
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  1,
+  0,
+  4.9,
+  108,
+  "12 x 11 x 4",
+  20,
+  "product-076"
+ ],
+ [
+  "sage",
+  "Sage Floral Crochet Bag",
+  "Crochet",
+  3290,
+  20,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  137,
+  "12 x 11 x 4",
+  20,
+  "product-077"
+ ],
+ [
+  "maroon-daisy-crochet",
+  "Maroon Daisy Crochet",
+  "Crochet",
+  3590,
+  25,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  1,
+  0,
+  4.9,
+  166,
+  "12 x 11 x 4",
+  20,
+  "product-078"
+ ],
+ [
+  "cream-market-crochet",
+  "Cream Market Crochet",
+  "Crochet",
+  3890,
+  30,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ],
+   [
+    "Black",
+    "#161616"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  195,
+  "12 x 11 x 4",
+  20,
+  "product-079"
+ ],
+ [
+  "blush-bow-crochet-bag",
+  "Blush Bow Crochet Bag",
+  "Crochet",
+  4190,
+  10,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  224,
+  "12 x 11 x 4",
+  20,
+  "product-080"
+ ],
+ [
+  "lavender-flower-tote",
+  "Lavender Flower Tote",
+  "Crochet",
+  4490,
+  35,
+  [
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  1,
+  0,
+  4.6,
+  253,
+  "12 x 11 x 4",
+  20,
+  "product-081"
+ ],
+ [
+  "olive-daisy-crochet",
+  "Olive Daisy Crochet",
+  "Crochet",
+  4790,
+  20,
+  [
+   [
+    "Black",
+    "#161616"
+   ],
+   [
+    "Sage",
+    "#78836b"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  42,
+  "12 x 11 x 4",
+  20,
+  "product-082"
+ ],
+ [
+  "boho-net-crochet-bag",
+  "Boho Net Crochet Bag",
+  "Crochet",
+  4990,
+  15,
+  [
+   [
+    "Tan",
+    "#b5733a"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  71,
+  "12 x 11 x 4",
+  20,
+  "product-083"
+ ],
+ [
+  "cherry-blossom-crochet",
+  "Cherry Blossom Crochet",
+  "Crochet",
+  5290,
+  25,
+  [
+   [
+    "Blush",
+    "#d99aaa"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  100,
+  "12 x 11 x 4",
+  20,
+  "product-084"
+ ],
+ [
+  "granny-square-shopper",
+  "Granny Square Shopper",
+  "Crochet",
+  5590,
+  30,
+  [
+   [
+    "Sage",
+    "#78836b"
+   ],
+   [
+    "Lavender",
+    "#a99ac4"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  129,
+  "12 x 11 x 4",
+  20,
+  "product-085"
+ ],
+ [
+  "soft-cotton-crochet",
+  "Soft Cotton Crochet",
+  "Crochet",
+  5890,
+  10,
+  [
+   [
+    "Maroon",
+    "#6b1020"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  158,
+  "12 x 11 x 4",
+  20,
+  "product-086"
+ ],
+ [
+  "petal-stitch-tote",
+  "Petal Stitch Tote",
+  "Crochet",
+  6190,
+  20,
+  [
+   [
+    "Taupe",
+    "#a18b7a"
+   ]
+  ],
+  0,
+  1,
+  4.6,
+  187,
+  "12 x 11 x 4",
+  20,
+  "product-087"
+ ],
+ [
+  "berry-knot-crochet",
+  "Berry Knot Crochet",
+  "Crochet",
+  6490,
+  15,
+  [
+   [
+    "Lavender",
+    "#a99ac4"
+   ],
+   [
+    "Cream",
+    "#e9dcc3"
+   ]
+  ],
+  0,
+  0,
+  4.9,
+  216,
+  "12 x 11 x 4",
+  20,
+  "product-088"
+ ],
+ [
+  "ivory-summer-crochet",
+  "Ivory Summer Crochet",
+  "Crochet",
+  3690,
+  25,
+  [
+   [
+    "Mocha",
+    "#76513c"
+   ]
+  ],
+  0,
+  0,
+  4.6,
+  245,
+  "12 x 11 x 4",
+  20,
+  "product-089"
+ ],
+ [
+  "garden-party-crochet",
+  "Garden Party Crochet",
+  "Crochet",
+  4390,
+  30,
+  [
+   [
+    "Dusty Blue",
+    "#879db4"
+   ]
+  ],
+  0,
+  1,
+  4.9,
+  34,
+  "12 x 11 x 4",
+  20,
+  "product-090"
+ ]
+].map(a => ({id:a[0],name:a[1],cat:a[2],was:a[3],off:a[4],cols:a[5],best:a[6],nw:a[7],rate:a[8],n:a[9],dim:a[10].split(" x "),strap:a[11],photo:a[12]}));
 const CATS = ["Tote","Shoulder","Crossbody","Hobo","Hand Bag","Crochet"];
-const PHOTO = {ariana:"rose-hobo",zoya:"black-quilted",noor:"ivory-tote",mehr:"tan-crossbody",sana:"rose-hobo",hira:"black-quilted",alina:"ivory-tote",dua:"tan-crossbody",daisy:"crochet-cream",sage:"crochet-sage"};
 const POL = {
  "Terms of Service":"This is a demo store created for a university assignment. Prices and products are for demonstration only.",
  "Refund Policy":"7-day return or exchange on unused items in original packaging (demo policy).",
@@ -27,7 +1936,7 @@ const find = id => P.find(p => p.id === id), price = p => Math.round(p.was * (10
 const bag = c => `<svg viewBox="0 0 200 200"><path d="M62 85C62 15 138 15 138 85" fill="none" stroke="${c}" stroke-width="8"/><path d="M22 92C22 82 178 82 178 92C178 155 140 178 100 178C60 178 22 155 22 92Z" fill="${c}"/><rect x="91" y="98" width="18" height="24" rx="4" fill="#d4af37"/></svg>`;
 // if a real photo is missing in /images, a drawn bag is shown instead
 window.fb = (e, c) => e.outerHTML = `<div class="ph">${bag(c)}</div>`;
-const img = (p, i) => `<img src="images/${PHOTO[p.id] || "ivory-tote"}.jpg" alt="${p.name} ${p.cols[i][0]}" onerror="fb(this,'${p.cols[i][1]}')">`;
+const img = (p, i) => `<img src="images/${p.photo}.jpg" alt="${p.name} ${p.cols[i][0]}" onerror="fb(this,'${p.cols[i][1]}')">`;
 const stars = p => `<span class="st">${"★".repeat(Math.round(p.rate))}${"☆".repeat(5 - Math.round(p.rate))} <small>(${p.n})</small></span>`;
 const sel = {};
 let cart = []; try { cart = JSON.parse(localStorage.getItem("cc") || "[]"); } catch (e) {}
