@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classy Carry – Carry Your Style, Everyday</title>
+<style>
+:root{--ink:#161616;--gold:#b8892e;--red:#d90f0f;--bg:#faf6f1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}
+.top{background:var(--ink);color:#f3e3bd;text-align:center;font-size:.8rem;padding:8px 10px}
+header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 1px 6px #0002}
+header button{font-size:1.4rem}.brand{text-align:center}
+.brand b{display:block;font:italic 1.9rem Georgia,serif;color:var(--gold)}.brand small{font-size:.6rem;letter-spacing:2px}
+.ic{display:flex;gap:6px}#cartBtn{position:relative}
+#cnt{position:absolute;top:-4px;right:-6px;background:var(--red);color:#fff;font-size:.65rem;border-radius:50%;padding:1px 5px}
+#sb{display:none;padding:8px 16px;background:#fff}#sb.on{display:block}#q{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+nav{display:flex;gap:22px;justify-content:center;background:#fff;padding:8px;border-top:1px solid #eee;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+nav a:hover{color:var(--gold)}
+#ov{position:fixed;inset:0;background:#0008;display:none;z-index:30}#ov.on{display:block}
+#side{position:fixed;top:0;left:-290px;width:270px;height:100%;background:#fff;z-index:40;padding:20px;transition:.3s}
+#side.on{left:0}#side h3{margin-bottom:12px}#side h4{margin:18px 0 6px;color:var(--gold)}#side a{display:block;padding:9px 0;border-bottom:1px solid #eee}
+.hero{min-height:70vh;display:flex;align-items:center;padding:30px 7%;color:#fff;
+ background:linear-gradient(90deg,#000b,#0004),url(images/hero.jpg) center/cover,url(images/hero.png) center/cover,linear-gradient(135deg,#3a2224,#8a5a3c)}
+.hero h1{font:2.8rem Georgia,serif;max-width:520px;margin-bottom:12px}.hero p{max-width:420px;margin-bottom:22px;line-height:1.5}
+.btn{display:inline-block;background:var(--gold);color:#fff;padding:12px 26px;letter-spacing:1px;font-size:.85rem;border:2px solid var(--gold)}
+.btn.dark{background:none;color:var(--ink);border-color:var(--ink)}.btn:hover{opacity:.85}
+section{padding:36px 5%}h2{text-align:center;font:1.7rem Georgia,serif;letter-spacing:1px;margin-bottom:6px}
+.sub{text-align:center;color:#666;margin-bottom:22px}.c{text-align:center;margin-top:24px}
+.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.cat{flex:0 0 150px;text-align:center;cursor:pointer}.cat .ph{height:130px;background:#fff;border-radius:10px;border:1px solid #e6dccb}.cat b{display:block;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #eee;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.im{position:relative;aspect-ratio:1;background:#f3ede4;cursor:pointer}.im img,.ph{width:100%;height:100%;object-fit:cover}.ph{display:flex;align-items:center;justify-content:center;padding:14%}
+.off{position:absolute;left:8px;bottom:8px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:3px}
+.tag{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;padding:4px 9px;border-radius:3px}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.info h3{font-size:1rem;cursor:pointer}
+.sw{display:flex;gap:6px}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #ddd;cursor:pointer}.sw i.on{border-color:var(--ink)}
+.st{color:#e0a100;font-size:.85rem}.st small{color:#666}.pr b{color:var(--red);font-size:1.1rem}.pr s{color:#888;margin-left:6px;font-size:.85rem}
+.add{margin-top:auto;background:var(--ink);color:#fff;padding:10px;border-radius:6px}.add:hover{background:var(--gold)}
+.b2b{background:#efe3cf}.story{max-width:760px;margin:auto;text-align:center;line-height:1.7}
+.trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.trust span{background:#fff;border-radius:20px;padding:7px 14px;font-size:.85rem}
+footer{background:#111;color:#ccc;padding:34px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;line-height:1.9}
+footer h4{color:#fff;font:1.1rem Georgia,serif}footer small{grid-column:1/-1;text-align:center;color:#888}
+.soc{display:flex;gap:8px}.soc a{width:34px;height:34px;border:1px solid #888;border-radius:50%;display:grid;place-items:center}
+#cartD{position:fixed;top:0;right:-440px;width:min(420px,100%);height:100%;background:#fff;z-index:50;padding:18px;overflow-y:auto;transition:.3s}#cartD.on{right:0}
+.steps{display:flex;justify-content:space-between;font-size:.8rem;color:#999;margin:10px 0 14px}.steps .a{color:var(--gold);font-weight:700}
+.ci{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}.ci .ph,.ci img{width:62px;height:62px;border-radius:6px;padding:4px;background:#f3ede4;flex:none}
+.ci div{flex:1;font-size:.9rem}.q button{border:1px solid #ccc;width:24px;border-radius:4px}
+.tot p{display:flex;justify-content:space-between;margin:6px 0}.tot .g{font-weight:700;font-size:1.1rem}
+#cartD input,#cartD select,#cartD textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:6px;font:inherit}
+.full{width:100%;margin-top:12px;text-align:center}.x{position:absolute;top:8px;right:12px;font-size:1.6rem}
+#mod{position:fixed;inset:0;background:#000a;z-index:60;display:none;align-items:center;justify-content:center;padding:14px}#mod.on{display:flex}
+.box{background:#fff;border-radius:12px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box .im{cursor:default;border-radius:8px;overflow:hidden}.box .full-w{grid-column:1/-1}.box ul{padding-left:18px;line-height:1.7}.rev{background:#f6f1e8;padding:14px;border-radius:8px;color:#555}
+@media(max-width:640px){.hero h1{font-size:2rem}.box{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.brand b{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="top">Delivery Rs. 250 · Free delivery on orders above Rs. 10,000 · Up to 70% off on every article</div>
+<header>
+  <button id="menu" aria-label="Menu">☰</button>
+  <a href="#home" class="brand"><b>Classy Carry</b><small>CARRY YOUR STYLE, EVERYDAY</small></a>
+  <div class="ic"><button id="srch" aria-label="Search">🔍</button><button id="cartBtn" aria-label="Cart">🛍<span id="cnt">0</span></button></div>
+</header>
+<div id="sb"><input id="q" placeholder="Search bags..."></div>
+<nav><a href="#home">Home</a><a href="#cats">Categories</a><a href="#best">Best Seller</a><a href="#new">New Arrival</a><a href="#b2b">Bulk Orders</a></nav>
+
+<div id="ov"></div>
+<aside id="side"><h3>Menu</h3><a href="#new">New Arrival</a><a href="#best">Best Seller</a><h4>Product Categories</h4><div id="sideCats"></div></aside>
+
+<section id="home" class="hero"><div>
+  <h1>Style That Goes Everywhere</h1>
+  <p>Discover trendy, elegant and affordable bags designed to complement your everyday look.</p>
+  <a class="btn" href="#all">EXPLORE COLLECTION</a>
+</div></section>
+
+<section id="cats"><h2>Shop by Category</h2><p class="sub">Find the perfect bag for every occasion</p><div id="catRow" class="row"></div></section>
+<section id="best"><h2>Best Sellers</h2><div id="gBest" class="grid"></div><p class="c"><a class="btn dark" href="#all">VIEW ALL</a></p></section>
+<section id="new"><h2>New Arrivals</h2><div id="gNew" class="grid"></div></section>
+<section id="all"><h2>Our Collection</h2><p class="sub" id="filt">All bags</p><div id="gAll" class="grid"></div></section>
+
+<section id="b2b" class="b2b"><h2>Bulk &amp; Business Orders (B2B)</h2>
+  <p class="sub">Corporate gifting, boutiques and resellers: <b>10+ bags = 15% off</b> automatically in your cart. 50+ bags: ask for a trade account.</p>
+  <p class="c"><a class="btn" href="mailto:support@classycarry.com?subject=Bulk order enquiry">REQUEST BULK QUOTE</a></p>
+</section>
+
+<section id="story" class="story"><h2>Our Story</h2>
+  <p>Classy Carry started with a simple idea: every girl deserves a stylish, practical bag without paying a fortune. We pick modern designs, durable synthetic leather and colours that match your day, from university to weddings.</p>
+  <div class="trust"><span>🔒 Secure checkout (demo)</span><span>↩ 7-day returns</span><span>🚚 Cash on delivery</span></div>
+</section>
+
+<footer>
+  <div><h4>Classy Carry</h4><p>Carry your style, everyday.</p><p>For queries &amp; support:<br>support@classycarry.com</p></div>
+  <div><h4>Follow us on</h4><p class="soc"><a href="#">in</a><a href="#">f</a><a href="#">▶</a><a href="#">X</a><a href="#">P</a></p></div>
+  <div><h4>Info</h4><p><a href="#" data-pol="Terms of Service">Terms of Service</a><br><a href="#" data-pol="Refund Policy">Refund Policy</a><br><a href="#" data-pol="Privacy Policy">Privacy Policy</a><br><a href="#" data-pol="Contact">Contact Info</a></p></div>
+  <small>© 2026 Classy Carry. Demo store for a university assignment. No real payments are taken.</small>
+</footer>
+
+<div id="cartD"></div>
+<div id="mod"></div>
+<script>
+// ===== PRODUCTS: edit names, prices, colours here =====
+// [id, name, category, original price, % off, colours, bestSeller, newArrival, rating, review count, "W x H x D inches", strap]
+const P = [
+ ["ariana","Ariana Hobo Bag","Hobo",3990,50,[["Black","#161616"],["Maroon","#6b1020"],["Tan","#b5733a"]],1,1,4.8,231,"10 x 5 x 3",24],
+ ["zoya","Zoya Shoulder Bag","Shoulder",4500,50,[["Black","#161616"],["Cream","#e9dcc3"]],1,0,4.7,184,"11 x 6 x 3",22],
+ ["noor","Noor Tote Bag","Tote",5200,56,[["Brown","#7a4a2a"],["Black","#161616"],["Beige","#cdb48f"]],1,0,4.9,312,"14 x 11 x 5",20],
+ ["mehr","Mehr Crossbody Bag","Crossbody",3200,50,[["Maroon","#6b1020"],["Black","#161616"]],1,0,4.6,97,"9 x 6 x 3",48],
+ ["sana","Sana Mini Hobo","Hobo",2800,40,[["Tan","#b5733a"],["Olive","#5b6140"],["Black","#161616"]],0,1,4.5,41,"9 x 5 x 2",22],
+ ["hira","Hira Chain Bag","Shoulder",4100,60,[["Black","#161616"],["Pink","#d98ca3"]],0,1,4.7,58,"10 x 6 x 3",26],
+ ["alina","Alina Hand Bag","Hand Bag",3600,50,[["Cream","#e9dcc3"],["Maroon","#6b1020"]],0,1,4.4,29,"12 x 8 x 4",10],
+ ["dua","Dua Sling Bag","Crossbody",2990,70,[["Black","#161616"],["Brown","#7a4a2a"],["Pink","#d98ca3"]],0,1,4.6,73,"8 x 5 x 2",40]
+].map(a => ({id:a[0],name:a[1],cat:a[2],was:a[3],off:a[4],cols:a[5],best:a[6],nw:a[7],rate:a[8],n:a[9],dim:a[10].split(" x "),strap:a[11]}));
+const CATS = ["Tote","Shoulder","Crossbody","Hobo","Hand Bag"];
+const POL = {
+ "Terms of Service":"This is a demo store created for a university assignment. Prices and products are for demonstration only.",
+ "Refund Policy":"7-day return or exchange on unused items in original packaging (demo policy).",
+ "Privacy Policy":"We do not store real customer data. Anything typed at checkout stays in your browser only.",
+ "Contact":"Email: support@classycarry.com (demo address)."
+};
+
+// ===== helpers =====
+const $ = s => document.querySelector(s), Rs = n => "Rs. " + n.toLocaleString("en-US");
+const find = id => P.find(p => p.id === id), price = p => Math.round(p.was * (100 - p.off) / 100);
+const bag = c => `<svg viewBox="0 0 200 200"><path d="M62 85C62 15 138 15 138 85" fill="none" stroke="${c}" stroke-width="8"/><path d="M22 92C22 82 178 82 178 92C178 155 140 178 100 178C60 178 22 155 22 92Z" fill="${c}"/><rect x="91" y="98" width="18" height="24" rx="4" fill="#d4af37"/></svg>`;
+// if a real photo is missing in /images, a drawn bag is shown instead
+window.fb = (e, c, id) => { const t = +(e.dataset.t || 0), x = [".jpg", ".png"][t]; if (id && x) { e.dataset.t = t + 1; e.src = "images/" + id + x; } else e.outerHTML = `<div class="ph">${bag(c)}</div>`; };
+const img = (p, i) => `<img src="images/${p.id}-${p.cols[i][0].toLowerCase()}.jpg" alt="${p.name} ${p.cols[i][0]}" onerror="fb(this,'${p.cols[i][1]}','${p.id}')">`;
+const stars = p => `<span class="st">${"★".repeat(Math.round(p.rate))}${"☆".repeat(5 - Math.round(p.rate))} <small>(${p.n})</small></span>`;
+const sel = {};
+let cart = []; try { cart = JSON.parse(localStorage.getItem("cc") || "[]"); } catch (e) {}
+let step = 1;
+
+// ===== product cards =====
+function card(p) {
+  const i = sel[p.id] || 0;
+  return `<div class="card" id="c-${p.id}">
+   <div class="im" onclick="detail('${p.id}')">${img(p, i)}<span class="off">-${p.off}% OFF</span>${p.nw ? '<span class="tag">NEW</span>' : ""}</div>
+   <div class="info"><div class="sw">${p.cols.map((c, k) => `<i style="background:${c[1]}" title="${c[0]}" class="${k === i ? "on" : ""}" onclick="pick('${p.id}',${k})"></i>`).join("")}</div>
+   <h3 onclick="detail('${p.id}')">${p.name}</h3>${stars(p)}
+   <div class="pr"><b>${Rs(price(p))}</b><s>${Rs(p.was)}</s></div>
+   <button class="add" onclick="add('${p.id}')">Add to Cart</button></div></div>`;
+}
+function pick(id, k) { sel[id] = k; const p = find(id); $("#c-" + id).outerHTML = card(p); }
+function grid(el, list) { $(el).innerHTML = list.length ? list.map(card).join("") : "<p>No bags found.</p>"; }
+function showAll(cat, text) {
+  grid("#gAll", P.filter(p => (!cat || p.cat === cat) && (!text || p.name.toLowerCase().includes(text))));
+  $("#filt").textContent = cat ? cat + " bags" : text ? 'Results for "' + text + '"' : "All bags";
+}
+function filterCat(c) { closeSide(); showAll(c); $("#all").scrollIntoView(); }
+function setup() {
+  grid("#gBest", P.filter(p => p.best)); grid("#gNew", P.filter(p => p.nw)); showAll();
+  $("#catRow").innerHTML = CATS.map((c, i) => { const p = P.find(x => x.cat === c) || P[0];
+    return `<div class="cat" onclick="filterCat('${c}')"><div class="ph">${bag(p.cols[0][1])}</div><b>${c}</b></div>`; }).join("");
+  $("#sideCats").innerHTML = `<a href="#" onclick="filterCat();return false">All Bags</a>` + CATS.map(c => `<a href="#" onclick="filterCat('${c}');return false">${c} Bags</a>`).join("");
+}
+
+// ===== product detail popup =====
+let dq = 1;
+function detail(id) {
+  const p = find(id), i = sel[id] || 0;
+  modal(`<div class="im">${img(p, i)}<span class="off">-${p.off}% OFF</span></div>
+   <div><h2 style="text-align:left">${p.name}</h2>${stars(p)}
+   <p class="pr" style="margin:8px 0"><b>${Rs(price(p))}</b><s>${Rs(p.was)}</s></p>
+   <p><b>Colour:</b> ${p.cols.map(c => c[0]).join(", ")}</p><p><b>Size:</b> Medium</p>
+   <div class="sw" style="margin:8px 0">${p.cols.map((c, k) => `<i style="background:${c[1]}" class="${k === i ? "on" : ""}" onclick="sel['${id}']=${k};detail('${id}');pick('${id}',${k})"></i>`).join("")}</div>
+   <button class="add" style="width:100%" onclick="add('${id}');closeM()">Add to Cart</button></div>
+   <div class="full-w"><p><b>Material:</b> High-Quality Synthetic Leather</p><p><b>Design:</b> Modern, sleek look</p>
+   <p><b>Features:</b></p><ul><li>Single Zipper Compartment: keep your essentials secure and organized.</li>
+   <li>Adjustable Shoulder Strap: easily customize the strap length (${p.strap} inches).</li><li>Dual Zip Runners for extra convenience.</li></ul>
+   <p><b>Dimensions:</b></p><ul><li>Width: ${p.dim[0]} inches</li><li>Height: ${p.dim[1]} inches</li><li>Depth: ${p.dim[2]} inches</li></ul>
+   <p style="margin-top:8px">Perfect for on-the-go women who need a practical yet stylish accessory, whether running errands or heading out for a casual day.</p></div>
+   <div class="full-w"><h3>Customer Reviews</h3><div class="rev">No reviews yet. This is a demo store, so the reviews section is kept empty.</div></div>`);
+}
+function modal(h) { $("#mod").innerHTML = `<div class="box"><button class="x" onclick="closeM()">×</button>${h}</div>`; $("#mod").classList.add("on"); }
+function closeM() { $("#mod").classList.remove("on"); }
+$("#mod").onclick = e => { if (e.target.id === "mod") closeM(); };
+
+// ===== cart + checkout =====
+function add(id) {
+  const c = sel[id] || 0, it = cart.find(x => x.id === id && x.c === c);
+  it ? it.q++ : cart.push({id, c, q: 1});
+  step = 1; openCart();
+}
+function qty(k, d) { cart[k].q += d; if (cart[k].q < 1) cart.splice(k, 1); drawCart(); }
+function openCart() { drawCart(); $("#cartD").classList.add("on"); $("#ov").classList.add("on"); }
+function closeAll() { $("#cartD").classList.remove("on"); closeSide(); }
+function closeSide() { $("#side").classList.remove("on"); $("#ov").classList.remove("on"); }
+function drawCart() {
+  const q = cart.reduce((a, i) => a + i.q, 0), sub = cart.reduce((a, i) => a + price(find(i.id)) * i.q, 0);
+  const bulk = q >= 10 ? Math.round(sub * .15) : 0, ship = !cart.length || sub - bulk >= 10000 ? 0 : 250, tot = sub - bulk + ship;
+  $("#cnt").textContent = q; localStorage.setItem("cc", JSON.stringify(cart));
+  const S = n => `<span class="${step === n ? "a" : ""}">${n}. ${["Cart", "Details", "Done"][n - 1]}</span>`;
+  let h = `<button class="x" onclick="closeAll()">×</button><h3>Your Cart</h3><div class="steps">${S(1)}${S(2)}${S(3)}</div>`;
+  if (step === 3) { $("#cartD").innerHTML = h + `<p style="line-height:1.7">✅ <b>Order placed (demo)!</b><br>Order #CC${Date.now().toString().slice(-6)}<br>Thank you for shopping with Classy Carry. No real payment was taken.</p><button class="btn full" onclick="closeAll()">CONTINUE SHOPPING</button>`; return; }
+  h += cart.length ? cart.map((it, k) => { const p = find(it.id);
+    return `<div class="ci">${img(p, it.c)}<div><b>${p.name}</b><br><small>${p.cols[it.c][0]} · ${Rs(price(p))}</small></div>
+    <span class="q"><button onclick="qty(${k},-1)">−</button> ${it.q} <button onclick="qty(${k},1)">+</button></span></div>`; }).join("") : "<p>Your cart is empty.</p>";
+  h += `<div class="tot"><p><span>Subtotal</span><span>${Rs(sub)}</span></p>${bulk ? `<p><span>Bulk discount (10+ bags, 15%)</span><span>-${Rs(bulk)}</span></p>` : ""}
+   <p><span>Delivery</span><span>${ship ? Rs(ship) : "FREE"}</span></p><p class="g"><span>Total</span><span>${Rs(tot)}</span></p></div>`;
+  if (step === 1) h += cart.length ? `<button class="btn full" onclick="step=2;drawCart()">PROCEED TO CHECKOUT</button>` : "";
+  else h += `<form onsubmit="step=3;cart=[];drawCart();return false"><input required placeholder="Full name"><input required placeholder="Phone number"><input placeholder="Business name (optional, for B2B)">
+   <textarea required placeholder="Delivery address"></textarea><select><option>Cash on Delivery</option><option>Card (demo, no real payment)</option></select>
+   <button class="btn full">PLACE ORDER (DEMO)</button></form><p class="full" style="font-size:.75rem;color:#777">🔒 Demo checkout: do not enter real card or personal data.</p>`;
+  $("#cartD").innerHTML = h;
+}
+
+// ===== page events =====
+$("#cartBtn").onclick = () => { step = 1; openCart(); };
+$("#menu").onclick = () => { $("#side").classList.add("on"); $("#ov").classList.add("on"); };
+$("#ov").onclick = closeAll;
+$("#side").onclick = e => { if (e.target.tagName === "A" && e.target.getAttribute("href") !== "#") closeSide(); };
+$("#srch").onclick = () => { $("#sb").classList.toggle("on"); $("#q").focus(); };
+$("#q").oninput = e => { showAll(null, e.target.value.trim().toLowerCase()); $("#all").scrollIntoView(); };
+document.querySelectorAll("[data-pol]").forEach(a => a.onclick = e => { e.preventDefault(); const t = a.dataset.pol; modal(`<div class="full-w"><h3>${t}</h3><p style="margin-top:8px">${POL[t]}</p></div>`); });
+setup(); drawCart();
+</script>
+</body>
+</html>
