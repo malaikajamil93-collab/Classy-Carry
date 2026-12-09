@@ -8,9 +8,12 @@ const P = [
  ["sana","Sana Mini Hobo","Hobo",2800,40,[["Tan","#b5733a"],["Olive","#5b6140"],["Black","#161616"]],0,1,4.5,41,"9 x 5 x 2",22],
  ["hira","Hira Chain Bag","Shoulder",4100,60,[["Black","#161616"],["Pink","#d98ca3"]],0,1,4.7,58,"10 x 6 x 3",26],
  ["alina","Alina Hand Bag","Hand Bag",3600,50,[["Cream","#e9dcc3"],["Maroon","#6b1020"]],0,1,4.4,29,"12 x 8 x 4",10],
- ["dua","Dua Sling Bag","Crossbody",2990,70,[["Black","#161616"],["Brown","#7a4a2a"],["Pink","#d98ca3"]],0,1,4.6,73,"8 x 5 x 2",40]
+ ["dua","Dua Sling Bag","Crossbody",2990,70,[["Black","#161616"],["Brown","#7a4a2a"],["Pink","#d98ca3"]],0,1,4.6,73,"8 x 5 x 2",40],
+ ["daisy","Daisy Granny Square Tote","Crochet",3200,15,[["Cream","#e9dcc3"],["Brown","#7a4a2a"]],1,1,4.9,36,"12 x 11 x 4",18],
+ ["sage","Sage Floral Crochet Bag","Crochet",2850,10,[["Sage","#78836b"],["Cream","#e9dcc3"]],0,1,4.8,24,"10 x 8 x 3",20]
 ].map(a => ({id:a[0],name:a[1],cat:a[2],was:a[3],off:a[4],cols:a[5],best:a[6],nw:a[7],rate:a[8],n:a[9],dim:a[10].split(" x "),strap:a[11]}));
-const CATS = ["Tote","Shoulder","Crossbody","Hobo","Hand Bag"];
+const CATS = ["Tote","Shoulder","Crossbody","Hobo","Hand Bag","Crochet"];
+const PHOTO = {ariana:"rose-hobo",zoya:"black-quilted",noor:"ivory-tote",mehr:"tan-crossbody",sana:"rose-hobo",hira:"black-quilted",alina:"ivory-tote",dua:"tan-crossbody",daisy:"crochet-cream",sage:"crochet-sage"};
 const POL = {
  "Terms of Service":"This is a demo store created for a university assignment. Prices and products are for demonstration only.",
  "Refund Policy":"7-day return or exchange on unused items in original packaging (demo policy).",
@@ -24,7 +27,7 @@ const find = id => P.find(p => p.id === id), price = p => Math.round(p.was * (10
 const bag = c => `<svg viewBox="0 0 200 200"><path d="M62 85C62 15 138 15 138 85" fill="none" stroke="${c}" stroke-width="8"/><path d="M22 92C22 82 178 82 178 92C178 155 140 178 100 178C60 178 22 155 22 92Z" fill="${c}"/><rect x="91" y="98" width="18" height="24" rx="4" fill="#d4af37"/></svg>`;
 // if a real photo is missing in /images, a drawn bag is shown instead
 window.fb = (e, c) => e.outerHTML = `<div class="ph">${bag(c)}</div>`;
-const img = (p, i) => `<img src="images/${p.id}-${p.cols[i][0].toLowerCase()}.jpg" alt="${p.name} ${p.cols[i][0]}" onerror="fb(this,'${p.cols[i][1]}')">`;
+const img = (p, i) => `<img src="images/${PHOTO[p.id] || "ivory-tote"}.jpg" alt="${p.name} ${p.cols[i][0]}" onerror="fb(this,'${p.cols[i][1]}')">`;
 const stars = p => `<span class="st">${"★".repeat(Math.round(p.rate))}${"☆".repeat(5 - Math.round(p.rate))} <small>(${p.n})</small></span>`;
 const sel = {};
 let cart = []; try { cart = JSON.parse(localStorage.getItem("cc") || "[]"); } catch (e) {}
@@ -43,14 +46,14 @@ function card(p) {
 function pick(id, k) { sel[id] = k; const p = find(id); $("#c-" + id).outerHTML = card(p); }
 function grid(el, list) { $(el).innerHTML = list.length ? list.map(card).join("") : "<p>No bags found.</p>"; }
 function showAll(cat, text) {
-  grid("#gAll", P.filter(p => (!cat || p.cat === cat) && (!text || p.name.toLowerCase().includes(text))));
+  grid("#gAll", P.filter(p => (!cat || p.cat === cat) && (!text || (p.name + " " + p.cat).toLowerCase().includes(text))));
   $("#filt").textContent = cat ? cat + " bags" : text ? 'Results for "' + text + '"' : "All bags";
 }
 function filterCat(c) { closeSide(); showAll(c); $("#all").scrollIntoView(); }
 function setup() {
   grid("#gBest", P.filter(p => p.best)); grid("#gNew", P.filter(p => p.nw)); showAll();
   $("#catRow").innerHTML = CATS.map((c, i) => { const p = P.find(x => x.cat === c) || P[0];
-    return `<div class="cat" onclick="filterCat('${c}')"><div class="ph">${bag(p.cols[0][1])}</div><b>${c}</b></div>`; }).join("");
+    return `<div class="cat" onclick="filterCat('${c}')"><div class="ph">${img(p,0)}</div><b>${c === "Crochet" ? "Crochet Bags" : c + " Bags"}</b></div>`; }).join("");
   $("#sideCats").innerHTML = `<a href="#" onclick="filterCat();return false">All Bags</a>` + CATS.map(c => `<a href="#" onclick="filterCat('${c}');return false">${c} Bags</a>`).join("");
 }
 
@@ -64,9 +67,9 @@ function detail(id) {
    <p><b>Colour:</b> ${p.cols.map(c => c[0]).join(", ")}</p><p><b>Size:</b> Medium</p>
    <div class="sw" style="margin:8px 0">${p.cols.map((c, k) => `<i style="background:${c[1]}" class="${k === i ? "on" : ""}" onclick="sel['${id}']=${k};detail('${id}');pick('${id}',${k})"></i>`).join("")}</div>
    <button class="add" style="width:100%" onclick="add('${id}');closeM()">Add to Cart</button></div>
-   <div class="full-w"><p><b>Material:</b> High-Quality Synthetic Leather</p><p><b>Design:</b> Modern, sleek look</p>
+   <div class="full-w"><p><b>Material:</b> ${p.cat === "Crochet" ? "Soft cotton yarn, hand-crocheted finish" : "High-quality synthetic leather"}</p><p><b>Design:</b> ${p.cat === "Crochet" ? "Handmade-inspired texture with a charming finish" : "Modern, sleek look"}</p>
    <p><b>Features:</b></p><ul><li>Single Zipper Compartment: keep your essentials secure and organized.</li>
-   <li>Adjustable Shoulder Strap: easily customize the strap length (${p.strap} inches).</li><li>Dual Zip Runners for extra convenience.</li></ul>
+   <li>Adjustable Shoulder Strap: easily customize the strap length (${p.strap} inches).</li><li>${p.cat === "Crochet" ? "Lightweight, textured design for everyday styling." : "Dual Zip Runners for extra convenience."}</li></ul>
    <p><b>Dimensions:</b></p><ul><li>Width: ${p.dim[0]} inches</li><li>Height: ${p.dim[1]} inches</li><li>Depth: ${p.dim[2]} inches</li></ul>
    <p style="margin-top:8px">Perfect for on-the-go women who need a practical yet stylish accessory, whether running errands or heading out for a casual day.</p></div>
    <div class="full-w"><h3>Customer Reviews</h3><div class="rev">No reviews yet. This is a demo store, so the reviews section is kept empty.</div></div>`);
